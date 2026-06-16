@@ -1,0 +1,9 @@
+SJS:
+  Flow:
+    MCP:
+      server:
+        mcp:
+          featureSets:
+            workspace: \SJS\Neos\MCP\FeatureSet\NeosLegacy\WorkspaceFeatureSet
+            flow: \SJS\Neos\MCP\FeatureSet\NeosLegacy\FlowFeatureSet
+            dimension: \SJS\Neos\MCP\FeatureSet\NeosLegacy\DimensionFeatureSet

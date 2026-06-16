@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace SJS\Neos\MCP\FeatureSet\NeosLegacy;
+
+use SJS\Flow\MCP\FeatureSet\AbstractFeatureSet;
+use SJS\Neos\MCP\FeatureSet\NeosLegacy\DimensionFeatureSet\ListDimensionCombinationsTool;
+use SJS\Neos\MCP\FeatureSet\NeosLegacy\DimensionFeatureSet\ListDimensionsTool;
+
+class DimensionFeatureSet extends AbstractFeatureSet
+{
+    public function initialize(): void
+    {
+        $this->addTool(ListDimensionsTool::class);
+        $this->addTool(ListDimensionCombinationsTool::class);
+    }
+}
