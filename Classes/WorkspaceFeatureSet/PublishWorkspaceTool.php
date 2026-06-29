@@ -49,7 +49,7 @@ class PublishWorkspaceTool extends Tool implements ToolConstructor
             throw new \InvalidArgumentException('Workspace name is required');
         }
 
-        $workspace = $this->workspaceRepository->findByName($workspaceName);
+        $workspace = $this->workspaceRepository->findOneByName($workspaceName);
         if ($workspace === null) {
             throw new \InvalidArgumentException("Workspace '{$workspaceName}' not found");
         }
