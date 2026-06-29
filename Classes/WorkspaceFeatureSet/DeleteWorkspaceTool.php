@@ -54,7 +54,7 @@ class DeleteWorkspaceTool extends Tool implements ToolConstructor
             throw new \InvalidArgumentException('Cannot delete the live workspace');
         }
 
-        $workspace = $this->workspaceRepository->findByName($workspaceName);
+        $workspace = $this->workspaceRepository->findOneByName($workspaceName);
         if ($workspace === null) {
             throw new \InvalidArgumentException("Workspace '{$workspaceName}' not found");
         }

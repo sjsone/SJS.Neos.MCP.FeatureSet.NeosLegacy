@@ -60,12 +60,12 @@ class CreateWorkspaceTool extends Tool implements ToolConstructor
 
         // Check for unique name
         $uniqueName = $workspaceName;
-        $existing = $this->workspaceRepository->findByName($uniqueName);
+        $existing = $this->workspaceRepository->findOneByName($uniqueName);
         if ($existing !== null) {
             $uniqueName = $workspaceName . '-' . \uniqid();
         }
 
-        $liveWorkspace = $this->workspaceRepository->findByName('live');
+        $liveWorkspace = $this->workspaceRepository->findOneByName('live');
         if ($liveWorkspace === null) {
             throw new \InvalidArgumentException('Live workspace not found');
         }
